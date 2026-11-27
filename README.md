@@ -2,7 +2,7 @@
 
 A personal portfolio website showcasing my work, skills, projects, and journey as a developer.
 
-🌐 **Live Website:** [View Portfolio](https://ishanshekharr.github.io)
+🌐 **Live Website:** [View Portfolio](https://ishanshekharr.github.io/portfolio/)
 
 ## About
 
