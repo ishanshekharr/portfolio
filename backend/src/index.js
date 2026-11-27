@@ -14,8 +14,8 @@ import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { testConnection, closePool } from './config/db.js';
-import { corsOptions } from './middleware/cors.js';
 import { apiLimiter, contactLimiter } from './middleware/rateLimit.js';
+import { corsMiddleware } from './middleware/cors.js';
 import healthRoutes from './routes/health.js';
 import contactRoutes from './routes/contact.js';
 
@@ -32,20 +32,8 @@ app.use(helmet({
   contentSecurityPolicy: false, // We'll configure CSP later if needed
 }));
 
-// 2. CORS - restrict to allowed origin
-app.use((req, res, next) => {
-  const origin = req.headers.origin;
-  if (origin === env.allowedOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    res.setHeader('Access-Control-Max-Age', '86400');
-  }
-  if (req.method === 'OPTIONS') {
-    return res.sendStatus(204);
-  }
-  next();
-});
+// 2. CORS - restrict to allowed origins
+app.use(corsMiddleware);
 
 // 3. Rate limiting (applied to all routes)
 app.use(apiLimiter);

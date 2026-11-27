@@ -1,34 +1,32 @@
 /**
  * CORS Middleware
- * Restricts requests to the allowed frontend origin only.
+ * Restricts requests to allowed frontend origins only.
+ * Supports multiple origins via comma-separated ALLOWED_ORIGIN env var.
  * Prevents unauthorized domains from accessing the API.
  */
 
 import { env } from '../config/env.js';
 
 /**
- * CORS configuration
- * - origin: Exact match to ALLOWED_ORIGIN (no wildcards for security)
- * - credentials: false (we don't use cookies)
- * - methods: Only POST for contact form + GET for health check
+ * Parse ALLOWED_ORIGIN into an array of allowed origins
+ * Supports comma-separated values: "http://localhost:5500,https://ishanshekharr.github.io"
  */
-export const corsOptions = {
-  origin: env.allowedOrigin,
-  methods: ['GET', 'POST'],
-  allowedHeaders: ['Content-Type'],
-  credentials: false,
-  maxAge: 86400, // 24 hours
-};
+function getAllowedOrigins() {
+  return env.allowedOrigin
+    .split(',')
+    .map(o => o.trim())
+    .filter(Boolean);
+}
 
 /**
- * Manual CORS handler (alternative to cors package)
- * Useful for understanding what's happening
+ * Manual CORS handler with multi-origin support (comma-separated ALLOWED_ORIGIN)
  */
 export function corsMiddleware(req, res, next) {
   const origin = req.headers.origin;
+  const allowedOrigins = getAllowedOrigins();
 
-  // Only allow the configured origin
-  if (origin === env.allowedOrigin) {
+  // Allow request if origin is in allowed list
+  if (origin && allowedOrigins.includes(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -43,4 +41,3 @@ export function corsMiddleware(req, res, next) {
   next();
 }
 
-export default corsOptions;
