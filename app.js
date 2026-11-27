@@ -16,7 +16,7 @@
    * - Production: Update to your Render URL (e.g., https://your-app.onrender.com)
    * Only change this value when deploying.
    */
-  const API_BASE = 'http://localhost:3000';
+  const API_BASE = 'https://portfolio-2c85.onrender.com';
 
   // ==========================================================================
   // DATA CONFIGURATION
