@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ishan Shekhar - First Year CSE Student | Portfolio showcasing coding projects, learning journey, and technical growth">
+  <title>Ishan Shekhar | CSE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background canvas for subtle grid animation -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Terminal-style header bar -->
+  <header class="terminal-header" role="banner">
+    <div class="terminal-dots" aria-hidden="true">
+      <span class="dot close"></span>
+      <span class="dot minimize"></span>
+      <span class="dot maximize"></span>
+    </div>
+    <div class="terminal-title">ishan@portfolio:~$</div>
+  </header>
+
+  <main class="main-content">
+    <!-- HERO SECTION -->
+    <section id="hero" class="section hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-terminal-line" aria-hidden="true">ishan@portfolio:~$ cat about.txt</div>
+
+          <h1 id="hero-title" class="hero-title">
+            Ishan Shekhar<span class="cursor" aria-hidden="true"></span>
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            First-year CSE student. I write code in C, Java, and JavaScript. Building things that break, then fixing them. Currently deep in DSA and learning how systems work.
+          </p>
+
+          <nav class="hero-links" role="list" aria-label="Quick links">
+            <a href="#projects" class="hero-link" role="listitem">Projects</a>
+            <a href="#skills" class="hero-link" role="listitem">Skills</a>
+            <a href="#contact" class="hero-link" role="listitem">Contact</a>
+          </nav>
+
+          <div class="hero-social" role="list" aria-label="Social links">
+            <a href="https://github.com/ishanshekharr" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/ishanshekhar1/" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="terminal-window" aria-hidden="true">
+            <div class="terminal-window-header">
+              <span class="terminal-window-dot close"></span>
+              <span class="terminal-window-dot minimize"></span>
+              <span class="terminal-window-dot maximize"></span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line cmd">$ ls -la ~/projects</div>
+              <div class="terminal-line text">total 8</div>
+              <div class="terminal-line text">drwxr-xr-x  3 ishan staff   96 Dec 15 14:32 .</div>
+              <div class="terminal-line text">drwxr-xr-x 18 ishan staff  576 Dec 10 09:11 ..</div>
+              <div class="terminal-line text">drwxr-xr-x  3 ishan staff   96 Oct 15 16:42 breakout-game/</div>
+              <div class="terminal-line cmd">$ ./run_all_tests.sh</div>
+              <div class="terminal-line success">✓ All tests passing</div>
+              <div class="terminal-line success">✓ 1 project compiled</div>
+              <div class="terminal-line success">✓ 0 warnings</div>
+              <div class="terminal-line cmd">$ _</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section projects" aria-labelledby="projects-title">
+      <div class="section-header">
+        <div class="terminal-prompt section-prompt" aria-hidden="true">
+          <span class="prompt-user">ishan</span>
+          <span class="prompt-at">@</span>
+          <span class="prompt-host">portfolio</span>
+          <span class="prompt-colon">:</span>
+          <span class="prompt-path">projects</span>
+          <span class="prompt-symbol">$</span>
+        </div>
+        <h2 id="projects-title" class="section-title">ls -la projects/</h2>
+      </div>
+
+      <div class="projects-grid" role="list" aria-label="Code projects">
+        <!-- Project cards will be rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="section-header">
+        <div class="terminal-prompt section-prompt" aria-hidden="true">
+          <span class="prompt-user">ishan</span>
+          <span class="prompt-at">@</span>
+          <span class="prompt-host">portfolio</span>
+          <span class="prompt-colon">:</span>
+          <span class="prompt-path">about</span>
+          <span class="prompt-symbol">$</span>
+        </div>
+        <h2 id="about-title" class="section-title">cat about.md</h2>
+      </div>
+      <div class="about-content">
+        <p>I’m a first-year Computer Science & Engineering student with a passion for systems architecture and algorithmic design. I don’t just write code; I explore how it interacts with the underlying hardware.</p>
+        <p>My journey started with simple C programs and has evolved into building web applications and exploring data structures. I thrive on breaking complex systems down to their primitives and reassembling them, cleaner and more efficient than before.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section skills" aria-labelledby="skills-title">
+      <div class="section-header">
+        <div class="terminal-prompt section-prompt" aria-hidden="true">
+          <span class="prompt-user">ishan</span>
+          <span class="prompt-at">@</span>
+          <span class="prompt-host">portfolio</span>
+          <span class="prompt-colon">:</span>
+          <span class="prompt-path">skills</span>
+          <span class="prompt-symbol">$</span>
+        </div>
+        <h2 id="skills-title" class="section-title">cat skills.json</h2>
+      </div>
+
+      <div class="skills-container">
+        <div class="skills-category" data-category="languages">
+          <h3 class="category-title">Languages</h3>
+          <div class="skills-list" role="list" aria-label="Programming languages"></div>
+        </div>
+        <div class="skills-category" data-category="web">
+          <h3 class="category-title">Web Technologies</h3>
+          <div class="skills-list" role="list" aria-label="Web technologies"></div>
+        </div>
+        <div class="skills-category" data-category="tools">
+          <h3 class="category-title">Tools & Platforms</h3>
+          <div class="skills-list" role="list" aria-label="Tools and platforms"></div>
+        </div>
+        <div class="skills-category" data-category="learning">
+          <h3 class="category-title">Currently Learning</h3>
+          <div class="skills-list" role="list" aria-label="Currently learning"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="section education" aria-labelledby="education-title">
+      <div class="section-header">
+        <div class="terminal-prompt section-prompt" aria-hidden="true">
+          <span class="prompt-user">ishan</span>
+          <span class="prompt-at">@</span>
+          <span class="prompt-host">portfolio</span>
+          <span class="prompt-colon">:</span>
+          <span class="prompt-path">education</span>
+          <span class="prompt-symbol">$</span>
+        </div>
+        <h2 id="education-title" class="section-title">cat education.json</h2>
+      </div>
+
+      <div class="education-container">
+        <!-- Education items rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT/JOURNEY SECTION -->
+    <section id="journey" class="section journey" aria-labelledby="journey-title">
+      <div class="section-header">
+        <div class="terminal-prompt section-prompt" aria-hidden="true">
+          <span class="prompt-user">ishan</span>
+          <span class="prompt-at">@</span>
+          <span class="prompt-host">portfolio</span>
+          <span class="prompt-colon">:</span>
+          <span class="prompt-path">journey</span>
+          <span class="prompt-symbol">$</span>
+        </div>
+        <h2 id="journey-title" class="section-title">cat journey.log</h2>
+      </div>
+
+      <div class="journey-timeline" role="list" aria-label="Learning journey">
+        <!-- Timeline items rendered by JS -->
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="section-header">
+        <div class="terminal-prompt section-prompt" aria-hidden="true">
+          <span class="prompt-user">ishan</span>
+          <span class="prompt-at">@</span>
+          <span class="prompt-host">portfolio</span>
+          <span class="prompt-colon">:</span>
+          <span class="prompt-path">contact</span>
+          <span class="prompt-symbol">$</span>
+        </div>
+        <h2 id="contact-title" class="section-title">echo "Contact Information"</h2>
+      </div>
+
+      <div class="contact-content">
+        <div class="contact-info">
+          <p class="contact-intro">Open to internships, collaborations, and interesting problems to solve.</p>
+
+          <div class="contact-links" role="list" aria-label="Contact methods">
+            <a href="mailto:ishanshekhar41@gmail.com" class="contact-link" role="listitem">
+              <span class="contact-icon" aria-hidden="true">[</span>
+              <span class="contact-label">Email</span>
+              <span class="contact-value">ishanshekhar41@gmail.com</span>
+              <span class="contact-icon" aria-hidden="true">]</span>
+            </a>
+            <a href="https://github.com/ishanshekharr" target="_blank" rel="noopener noreferrer" class="contact-link" role="listitem">
+              <span class="contact-icon" aria-hidden="true">[</span>
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/ishanshekharr</span>
+              <span class="contact-icon" aria-hidden="true">]</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ishanshekhar1/" target="_blank" rel="noopener noreferrer" class="contact-link" role="listitem">
+              <span class="contact-icon" aria-hidden="true">[</span>
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">www.linkedin.com/in/ishanshekhar1/</span>
+              <span class="contact-icon" aria-hidden="true">]</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form" aria-label="Contact form">
+          <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-input" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-input form-textarea" rows="5" required></textarea>
+          </div>
+          <!-- Honeypot field - visually hidden, not type="hidden" to catch bots that fill all fields -->
+          <div class="form-group honeypot" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" class="form-input" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="form-submit">
+            <span class="submit-text">Send Message</span>
+            <span class="submit-loading" aria-hidden="true">Sending...</span>
+          </button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Terminal-style footer -->
+  <footer class="terminal-footer" role="contentinfo">
+    <div class="footer-content">
+      <p class="footer-text">ishan@portfolio:~$ <span class="footer-command">whoami</span></p>
+      <p class="footer-output">First Year CSE Student | Building things that break, then fixing them</p>
+      <p class="footer-copyright">&copy; 2026 Ishan Shekhar. Built with vanilla HTML, CSS & JS.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
